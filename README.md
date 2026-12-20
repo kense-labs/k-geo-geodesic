@@ -1,6 +1,6 @@
 # k-geo-geodesic
 
-K1805 · 椭球距离计算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1805 · 椭球距离计算 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WGS84 椭球/球面大地测地距离计算（米），自动处理跨 180 度日界线最短经度差、极区收敛与非法坐标拒绝。
 
@@ -11,7 +11,7 @@ WGS84 椭球/球面大地测地距离计算（米），自动处理跨 180 度�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_geodesic;`：
 
 ```sh
-k add kense-labs/k-geo-geodesic --version "^0.1.0"
+k add kense-labs/k-geo-geodesic --version "^0.1.1"
 k lock
 k audit
 ```

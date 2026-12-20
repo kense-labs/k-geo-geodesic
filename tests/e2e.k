@@ -11,5 +11,9 @@ fn main() {
 
     let d2 = geo_geodesic::distance(0, 0, 0, 0);
     assert(d2.ok && d2.meters == 0);
+
+    let bad_lon = geo_geodesic::distance(0, 1900000, 0, 0);
+    assert(!bad_lon.ok && bad_lon.rc == 1);
+    assert(geo_geodesic::geodesic_diagnostic(0) == "ok");
     print("E2E OK");
 }

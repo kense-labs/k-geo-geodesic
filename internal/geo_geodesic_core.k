@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_geodesic_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace geo_geodesic;
 
 import std;
-import .internal.core;
+import .internal.geo_geodesic_core;
 
 struct GeodesicResult {
     ok:                   bool = false,
@@ -32,10 +32,10 @@ fn distance(lat1_e4: i64, lon1_e4: i64, lat2_e4: i64, lon2_e4: i64) -> GeodesicR
         wrapped = true;
     }
     let mid_lat = (lat1_e4 + lat2_e4) / 2;
-    let cos_m = core::cos_e4_deg_e4(mid_lat);
+    let cos_m = geo_geodesic_core::cos_e4_deg_e4(mid_lat);
     // WGS84 meridional ~111132 m/deg, equatorial ~111320 m/deg
     let dy = (dlat * 111132) / 10000;
     let dx = (((dlon * 111320) / 10000) * cos_m) / 10000;
-    let dist = core::isqrt(dx * dx + dy * dy);
+    let dist = geo_geodesic_core::isqrt(dx * dx + dy * dy);
     return GeodesicResult { ok: true, rc: 0, meters: dist, antimeridian_wrapped: wrapped };
 }

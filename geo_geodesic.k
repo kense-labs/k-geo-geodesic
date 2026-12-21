@@ -10,12 +10,12 @@ struct GeodesicResult {
     antimeridian_wrapped: bool = false,
 }
 
-fn geodesic_diagnostic(rc: i64) -> const u8[:] {
+inline fn geodesic_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid_wgs84_coordinate";
 }
 
-fn distance(lat1_e4: i64, lon1_e4: i64, lat2_e4: i64, lon2_e4: i64) -> GeodesicResult {
+inline fn distance(lat1_e4: i64, lon1_e4: i64, lat2_e4: i64, lon2_e4: i64) -> GeodesicResult {
     if lat1_e4 < -900000 || lat1_e4 > 900000 || lat2_e4 < -900000 || lat2_e4 > 900000 {
         return GeodesicResult { ok: false, rc: 1, .. };
     }

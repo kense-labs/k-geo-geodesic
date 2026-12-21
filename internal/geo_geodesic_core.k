@@ -2,7 +2,7 @@ namespace geo_geodesic_core;
 
 import std;
 
-fn cos_e4_deg_e4(lat_e4: i64) -> i64 {
+inline fn cos_e4_deg_e4(lat_e4: i64) -> i64 {
     // Cosine in [0, 10000] for |lat| in [0, 900000]
     let a = if lat_e4 < 0 { -lat_e4 } else { lat_e4 };
     if a >= 900000 { return 0; }
@@ -17,7 +17,7 @@ fn cos_e4_deg_e4(lat_e4: i64) -> i64 {
     return c;
 }
 
-fn isqrt(n: i64) -> i64 {
+inline fn isqrt(n: i64) -> i64 {
     if n <= 0 { return 0; }
     var x = n;
     var y = (x + 1) / 2;
